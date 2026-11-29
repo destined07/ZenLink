@@ -1,0 +1,12 @@
+.git
+.venv
+build
+build-asan
+web/node_modules
+web/dist
+api/runtime
+__pycache__
+*.pyc
+*.part
+*.part.meta
+.DS_Store

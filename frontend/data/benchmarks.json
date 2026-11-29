@@ -1,0 +1,819 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-29",
+    "sourceCsv": "results/benchmark.csv",
+    "sourceSha256": "c7b38212ca10305bed15667dc629b395544c723c7a86ace251440e36c92ff0f6",
+    "rows": 15,
+    "fileSize": 10485760.0,
+    "chunkSize": 65536.0,
+    "mtu": 1200.0,
+    "verifiedRows": 15,
+    "scenarios": {
+      "loopback": {
+        "loss_pct": 0,
+        "delay_ms": 0,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "Direct loopback path"
+      },
+      "loss1": {
+        "loss_pct": 1,
+        "delay_ms": 0,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "1% datagram loss"
+      },
+      "loss5": {
+        "loss_pct": 5,
+        "delay_ms": 0,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "5% datagram loss"
+      },
+      "delay20": {
+        "loss_pct": 0,
+        "delay_ms": 20,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "20 ms one-way relay delay"
+      },
+      "mixed": {
+        "loss_pct": 1,
+        "delay_ms": 10,
+        "jitter_ms": 2,
+        "duplicate_pct": 0.5,
+        "description": "Loss + delay + jitter + duplication"
+      }
+    },
+    "notes": [
+      "All values come from real process-to-process transfers.",
+      "TCP impaired scenarios were skipped locally (macOS, no unprivileged netem).",
+      "RTT is the final integer-millisecond estimate from each sender run.",
+      "The mixed-path throughput collapse is a real known limitation."
+    ]
+  },
+  "rows": [
+    {
+      "timestamp": "2026-11-29T00:30:15",
+      "protocol": "zenlink",
+      "scenario": "loopback",
+      "run": 1.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261130.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 145.0,
+      "sender_mbps": 575.046649,
+      "sender_cpu_user_ms": 93.0,
+      "sender_cpu_sys_ms": 60.0,
+      "sender_packets": 9280.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 0.0,
+      "loss_events": 0.0,
+      "timeouts": 0.0,
+      "rtt_ms": 0.0,
+      "cwnd_bytes": 10497160.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 145.0,
+      "receiver_mbps": 576.101092,
+      "receiver_cpu_user_ms": 85.0,
+      "receiver_cpu_sys_ms": 52.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4640.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": null,
+      "proxy_to_receiver": null,
+      "proxy_dropped": null
+    },
+    {
+      "timestamp": "2026-11-29T00:30:17",
+      "protocol": "zenlink",
+      "scenario": "loopback",
+      "run": 2.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261131.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 145.0,
+      "sender_mbps": 578.106061,
+      "sender_cpu_user_ms": 87.0,
+      "sender_cpu_sys_ms": 58.0,
+      "sender_packets": 9280.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 0.0,
+      "loss_events": 0.0,
+      "timeouts": 0.0,
+      "rtt_ms": 0.0,
+      "cwnd_bytes": 10497160.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 144.0,
+      "receiver_mbps": 579.163767,
+      "receiver_cpu_user_ms": 84.0,
+      "receiver_cpu_sys_ms": 51.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4640.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": null,
+      "proxy_to_receiver": null,
+      "proxy_dropped": null
+    },
+    {
+      "timestamp": "2026-11-29T00:30:20",
+      "protocol": "zenlink",
+      "scenario": "loopback",
+      "run": 3.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261132.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 161.0,
+      "sender_mbps": 520.682275,
+      "sender_cpu_user_ms": 96.0,
+      "sender_cpu_sys_ms": 68.0,
+      "sender_packets": 9280.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 0.0,
+      "loss_events": 0.0,
+      "timeouts": 0.0,
+      "rtt_ms": 0.0,
+      "cwnd_bytes": 10497160.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 160.0,
+      "receiver_mbps": 521.420189,
+      "receiver_cpu_user_ms": 86.0,
+      "receiver_cpu_sys_ms": 60.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4640.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": null,
+      "proxy_to_receiver": null,
+      "proxy_dropped": null
+    },
+    {
+      "timestamp": "2026-11-29T00:30:22",
+      "protocol": "tcp",
+      "scenario": "loopback",
+      "run": 1.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261130.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 40.0,
+      "sender_mbps": 2081.333863,
+      "sender_cpu_user_ms": 47.0,
+      "sender_cpu_sys_ms": 5.0,
+      "sender_packets": null,
+      "sender_acks": null,
+      "retransmissions": null,
+      "loss_events": null,
+      "timeouts": null,
+      "rtt_ms": null,
+      "cwnd_bytes": null,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 40.0,
+      "receiver_mbps": 2095.00462,
+      "receiver_cpu_user_ms": 36.0,
+      "receiver_cpu_sys_ms": 4.0,
+      "receiver_packets": null,
+      "duplicates": null,
+      "acks_sent": null,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": null,
+      "proxy_to_receiver": null,
+      "proxy_dropped": null
+    },
+    {
+      "timestamp": "2026-11-29T00:30:23",
+      "protocol": "tcp",
+      "scenario": "loopback",
+      "run": 2.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261131.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 39.0,
+      "sender_mbps": 2115.13061,
+      "sender_cpu_user_ms": 46.0,
+      "sender_cpu_sys_ms": 5.0,
+      "sender_packets": null,
+      "sender_acks": null,
+      "retransmissions": null,
+      "loss_events": null,
+      "timeouts": null,
+      "rtt_ms": null,
+      "cwnd_bytes": null,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 39.0,
+      "receiver_mbps": 2125.204702,
+      "receiver_cpu_user_ms": 36.0,
+      "receiver_cpu_sys_ms": 3.0,
+      "receiver_packets": null,
+      "duplicates": null,
+      "acks_sent": null,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": null,
+      "proxy_to_receiver": null,
+      "proxy_dropped": null
+    },
+    {
+      "timestamp": "2026-11-29T00:30:24",
+      "protocol": "tcp",
+      "scenario": "loopback",
+      "run": 3.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261132.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 40.0,
+      "sender_mbps": 2082.677392,
+      "sender_cpu_user_ms": 46.0,
+      "sender_cpu_sys_ms": 4.0,
+      "sender_packets": null,
+      "sender_acks": null,
+      "retransmissions": null,
+      "loss_events": null,
+      "timeouts": null,
+      "rtt_ms": null,
+      "cwnd_bytes": null,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 40.0,
+      "receiver_mbps": 2090.723027,
+      "receiver_cpu_user_ms": 36.0,
+      "receiver_cpu_sys_ms": 4.0,
+      "receiver_packets": null,
+      "duplicates": null,
+      "acks_sent": null,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": null,
+      "proxy_to_receiver": null,
+      "proxy_dropped": null
+    },
+    {
+      "timestamp": "2026-11-29T00:30:24",
+      "protocol": "zenlink",
+      "scenario": "loss1",
+      "run": 1.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261130.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 434.0,
+      "sender_mbps": 193.086583,
+      "sender_cpu_user_ms": 103.0,
+      "sender_cpu_sys_ms": 77.0,
+      "sender_packets": 9382.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 102.0,
+      "loss_events": 100.0,
+      "timeouts": 1.0,
+      "rtt_ms": 0.0,
+      "cwnd_bytes": 11277.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 433.0,
+      "receiver_mbps": 193.398194,
+      "receiver_cpu_user_ms": 98.0,
+      "receiver_cpu_sys_ms": 64.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 1.0,
+      "acks_sent": 4663.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 9384.0,
+      "proxy_to_receiver": 9283.0,
+      "proxy_dropped": 148.0
+    },
+    {
+      "timestamp": "2026-11-29T00:30:27",
+      "protocol": "zenlink",
+      "scenario": "loss1",
+      "run": 2.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261131.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 238.0,
+      "sender_mbps": 352.210942,
+      "sender_cpu_user_ms": 102.0,
+      "sender_cpu_sys_ms": 75.0,
+      "sender_packets": 9391.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 111.0,
+      "loss_events": 110.0,
+      "timeouts": 0.0,
+      "rtt_ms": 0.0,
+      "cwnd_bytes": 14896.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 237.0,
+      "receiver_mbps": 353.319097,
+      "receiver_cpu_user_ms": 95.0,
+      "receiver_cpu_sys_ms": 63.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4665.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 9393.0,
+      "proxy_to_receiver": 9282.0,
+      "proxy_dropped": 158.0
+    },
+    {
+      "timestamp": "2026-11-29T00:30:30",
+      "protocol": "zenlink",
+      "scenario": "loss1",
+      "run": 3.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261132.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 179.0,
+      "sender_mbps": 466.910532,
+      "sender_cpu_user_ms": 104.0,
+      "sender_cpu_sys_ms": 68.0,
+      "sender_packets": 9379.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 99.0,
+      "loss_events": 99.0,
+      "timeouts": 0.0,
+      "rtt_ms": 0.0,
+      "cwnd_bytes": 22149.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 178.0,
+      "receiver_mbps": 469.305883,
+      "receiver_cpu_user_ms": 94.0,
+      "receiver_cpu_sys_ms": 56.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4666.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 9381.0,
+      "proxy_to_receiver": 9282.0,
+      "proxy_dropped": 145.0
+    },
+    {
+      "timestamp": "2026-11-29T00:30:33",
+      "protocol": "zenlink",
+      "scenario": "delay20",
+      "run": 1.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261130.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 1254.0,
+      "sender_mbps": 66.848156,
+      "sender_cpu_user_ms": 131.0,
+      "sender_cpu_sys_ms": 99.0,
+      "sender_packets": 9280.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 0.0,
+      "loss_events": 0.0,
+      "timeouts": 0.0,
+      "rtt_ms": 41.0,
+      "cwnd_bytes": 10497160.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 1211.0,
+      "receiver_mbps": 69.22556,
+      "receiver_cpu_user_ms": 132.0,
+      "receiver_cpu_sys_ms": 77.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4640.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 9282.0,
+      "proxy_to_receiver": 9282.0,
+      "proxy_dropped": 0.0
+    },
+    {
+      "timestamp": "2026-11-29T00:30:37",
+      "protocol": "zenlink",
+      "scenario": "delay20",
+      "run": 2.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261131.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 1699.0,
+      "sender_mbps": 49.373651,
+      "sender_cpu_user_ms": 117.0,
+      "sender_cpu_sys_ms": 91.0,
+      "sender_packets": 9280.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 0.0,
+      "loss_events": 0.0,
+      "timeouts": 0.0,
+      "rtt_ms": 43.0,
+      "cwnd_bytes": 10497160.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 1655.0,
+      "receiver_mbps": 50.668666,
+      "receiver_cpu_user_ms": 112.0,
+      "receiver_cpu_sys_ms": 73.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4640.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 9282.0,
+      "proxy_to_receiver": 9282.0,
+      "proxy_dropped": 0.0
+    },
+    {
+      "timestamp": "2026-11-29T00:30:42",
+      "protocol": "zenlink",
+      "scenario": "delay20",
+      "run": 3.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 20261132.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 1187.0,
+      "sender_mbps": 70.629966,
+      "sender_cpu_user_ms": 115.0,
+      "sender_cpu_sys_ms": 86.0,
+      "sender_packets": 9280.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 0.0,
+      "loss_events": 0.0,
+      "timeouts": 0.0,
+      "rtt_ms": 40.0,
+      "cwnd_bytes": 10497160.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 1142.0,
+      "receiver_mbps": 73.401549,
+      "receiver_cpu_user_ms": 100.0,
+      "receiver_cpu_sys_ms": 65.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 0.0,
+      "acks_sent": 4640.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 9282.0,
+      "proxy_to_receiver": 9282.0,
+      "proxy_dropped": 0.0
+    },
+    {
+      "timestamp": "2026-11-29T00:30:45",
+      "protocol": "zenlink",
+      "scenario": "mixed",
+      "run": 1.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 7.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 75015.0,
+      "sender_mbps": 1.118249,
+      "sender_cpu_user_ms": 271.0,
+      "sender_cpu_sys_ms": 296.0,
+      "sender_packets": 10042.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 762.0,
+      "loss_events": 601.0,
+      "timeouts": 2.0,
+      "rtt_ms": 24.0,
+      "cwnd_bytes": 7306.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 74989.0,
+      "receiver_mbps": 1.118637,
+      "receiver_cpu_user_ms": 288.0,
+      "receiver_cpu_sys_ms": 369.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 726.0,
+      "acks_sent": 7560.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 10044.0,
+      "proxy_to_receiver": 10008.0,
+      "proxy_dropped": 173.0
+    },
+    {
+      "timestamp": "2026-11-29T00:32:03",
+      "protocol": "zenlink",
+      "scenario": "mixed",
+      "run": 2.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 7.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 73106.0,
+      "sender_mbps": 1.147449,
+      "sender_cpu_user_ms": 269.0,
+      "sender_cpu_sys_ms": 302.0,
+      "sender_packets": 10051.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 771.0,
+      "loss_events": 583.0,
+      "timeouts": 1.0,
+      "rtt_ms": 22.0,
+      "cwnd_bytes": 7886.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 73080.0,
+      "receiver_mbps": 1.147861,
+      "receiver_cpu_user_ms": 288.0,
+      "receiver_cpu_sys_ms": 375.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 740.0,
+      "acks_sent": 7605.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 10053.0,
+      "proxy_to_receiver": 10022.0,
+      "proxy_dropped": 173.0
+    },
+    {
+      "timestamp": "2026-11-29T00:33:19",
+      "protocol": "zenlink",
+      "scenario": "mixed",
+      "run": 3.0,
+      "file_size": 10485760.0,
+      "chunk_size": 65536.0,
+      "mtu": 1200.0,
+      "seed": 7.0,
+      "sender_ok": "yes",
+      "sender_duration_ms": 74206.0,
+      "sender_mbps": 1.130441,
+      "sender_cpu_user_ms": 257.0,
+      "sender_cpu_sys_ms": 288.0,
+      "sender_packets": 10036.0,
+      "sender_acks": 9280.0,
+      "retransmissions": 756.0,
+      "loss_events": 607.0,
+      "timeouts": 3.0,
+      "rtt_ms": 23.0,
+      "cwnd_bytes": 5878.0,
+      "receiver_ok": "yes",
+      "receiver_duration_ms": 74180.0,
+      "receiver_mbps": 1.130843,
+      "receiver_cpu_user_ms": 273.0,
+      "receiver_cpu_sys_ms": 358.0,
+      "receiver_packets": 9280.0,
+      "duplicates": 723.0,
+      "acks_sent": 7570.0,
+      "verified": "yes",
+      "error": "",
+      "proxy_from_sender": 10038.0,
+      "proxy_to_receiver": 10005.0,
+      "proxy_dropped": 173.0
+    }
+  ],
+  "summary": [
+    {
+      "protocol": "zenlink",
+      "scenario": "loopback",
+      "runs": 3,
+      "verified": true,
+      "scenarioConfig": {
+        "loss_pct": 0,
+        "delay_ms": 0,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "Direct loopback path"
+      },
+      "senderMbps": {
+        "mean": 557.945,
+        "min": 520.682,
+        "max": 578.106
+      },
+      "receiverMbps": {
+        "mean": 558.895
+      },
+      "durationMs": {
+        "mean": 150.333,
+        "min": 145.0,
+        "max": 161.0
+      },
+      "cpuMs": {
+        "mean": 154.0
+      },
+      "retransmissions": {
+        "mean": 0.0
+      },
+      "lossEvents": {
+        "mean": 0.0
+      },
+      "timeouts": {
+        "mean": 0.0
+      },
+      "rttMs": {
+        "mean": 0.0
+      },
+      "cwndBytes": {
+        "mean": 10497160.0
+      },
+      "proxyDropped": {
+        "mean": null
+      }
+    },
+    {
+      "protocol": "tcp",
+      "scenario": "loopback",
+      "runs": 3,
+      "verified": true,
+      "scenarioConfig": {
+        "loss_pct": 0,
+        "delay_ms": 0,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "Direct loopback path"
+      },
+      "senderMbps": {
+        "mean": 2093.047,
+        "min": 2081.334,
+        "max": 2115.131
+      },
+      "receiverMbps": {
+        "mean": 2103.644
+      },
+      "durationMs": {
+        "mean": 39.667,
+        "min": 39.0,
+        "max": 40.0
+      },
+      "cpuMs": {
+        "mean": 51.0
+      },
+      "retransmissions": {
+        "mean": null
+      },
+      "lossEvents": {
+        "mean": null
+      },
+      "timeouts": {
+        "mean": null
+      },
+      "rttMs": {
+        "mean": null
+      },
+      "cwndBytes": {
+        "mean": null
+      },
+      "proxyDropped": {
+        "mean": null
+      }
+    },
+    {
+      "protocol": "zenlink",
+      "scenario": "loss1",
+      "runs": 3,
+      "verified": true,
+      "scenarioConfig": {
+        "loss_pct": 1,
+        "delay_ms": 0,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "1% datagram loss"
+      },
+      "senderMbps": {
+        "mean": 337.403,
+        "min": 193.087,
+        "max": 466.911
+      },
+      "receiverMbps": {
+        "mean": 338.674
+      },
+      "durationMs": {
+        "mean": 283.667,
+        "min": 179.0,
+        "max": 434.0
+      },
+      "cpuMs": {
+        "mean": 176.333
+      },
+      "retransmissions": {
+        "mean": 104.0
+      },
+      "lossEvents": {
+        "mean": 103.0
+      },
+      "timeouts": {
+        "mean": 0.333
+      },
+      "rttMs": {
+        "mean": 0.0
+      },
+      "cwndBytes": {
+        "mean": 16107.333
+      },
+      "proxyDropped": {
+        "mean": 150.333
+      }
+    },
+    {
+      "protocol": "zenlink",
+      "scenario": "delay20",
+      "runs": 3,
+      "verified": true,
+      "scenarioConfig": {
+        "loss_pct": 0,
+        "delay_ms": 20,
+        "jitter_ms": 0,
+        "duplicate_pct": 0,
+        "description": "20 ms one-way relay delay"
+      },
+      "senderMbps": {
+        "mean": 62.284,
+        "min": 49.374,
+        "max": 70.63
+      },
+      "receiverMbps": {
+        "mean": 64.432
+      },
+      "durationMs": {
+        "mean": 1380.0,
+        "min": 1187.0,
+        "max": 1699.0
+      },
+      "cpuMs": {
+        "mean": 213.0
+      },
+      "retransmissions": {
+        "mean": 0.0
+      },
+      "lossEvents": {
+        "mean": 0.0
+      },
+      "timeouts": {
+        "mean": 0.0
+      },
+      "rttMs": {
+        "mean": 41.333
+      },
+      "cwndBytes": {
+        "mean": 10497160.0
+      },
+      "proxyDropped": {
+        "mean": 0.0
+      }
+    },
+    {
+      "protocol": "zenlink",
+      "scenario": "mixed",
+      "runs": 3,
+      "verified": true,
+      "scenarioConfig": {
+        "loss_pct": 1,
+        "delay_ms": 10,
+        "jitter_ms": 2,
+        "duplicate_pct": 0.5,
+        "description": "Loss + delay + jitter + duplication"
+      },
+      "senderMbps": {
+        "mean": 1.132,
+        "min": 1.118,
+        "max": 1.147
+      },
+      "receiverMbps": {
+        "mean": 1.132
+      },
+      "durationMs": {
+        "mean": 74109.0,
+        "min": 73106.0,
+        "max": 75015.0
+      },
+      "cpuMs": {
+        "mean": 561.0
+      },
+      "retransmissions": {
+        "mean": 763.0
+      },
+      "lossEvents": {
+        "mean": 597.0
+      },
+      "timeouts": {
+        "mean": 2.0
+      },
+      "rttMs": {
+        "mean": 23.0
+      },
+      "cwndBytes": {
+        "mean": 7023.333
+      },
+      "proxyDropped": {
+        "mean": 173.0
+      }
+    }
+  ]
+}

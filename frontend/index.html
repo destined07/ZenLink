@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="ZenLink — a reliable UDP file-transfer protocol with selective ACKs, resumable transfers, and measured performance.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>ZenLink — Reliable UDP, engineered in the open</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="data/benchmarks.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="grid"></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="ZenLink home">
+        <span class="brand-mark" aria-hidden="true"><span>Z</span></span>
+        <span class="brand-copy">
+          <strong>ZenLink</strong>
+          <small>reliable udp</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#flow">Flow</a>
+        <a href="#limits">Limitations</a>
+      </div>
+
+      <a class="nav-cta" href="../results/benchmark.csv" target="_blank" rel="noopener">
+        <span class="dot"></span> Raw data
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse"></span> Protocol v1 · built from the wire up</div>
+        <h1>Move bytes like light.<br><span>Trust every packet.</span></h1>
+        <p class="lede">
+          ZenLink is a from-scratch reliable UDP transport. Explicit framing,
+          selective acknowledgements, resumable files, and honest measurements —
+          with every decision visible in the code.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#benchmarks">Explore the numbers <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="../docs/protocol-specification.md" target="_blank" rel="noopener">Read the spec</a>
+        </div>
+
+        <dl class="hero-stats" aria-label="Headline metrics">
+          <div>
+            <dt>Peak loopback</dt>
+            <dd><span data-kpi="peak">557.9</span><small>Mbit/s</small></dd>
+          </div>
+          <div>
+            <dt>Verified runs</dt>
+            <dd><span data-kpi="verified">15</span><small>/ 15</small></dd>
+          </div>
+          <div>
+            <dt>Datagram</dt>
+            <dd><span>1200</span><small>bytes</small></dd>
+          </div>
+          <div>
+            <dt>ACK bound</dt>
+            <dd><span>25</span><small>ms</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="hero-visual reveal" aria-label="Example transfer result">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="t-light red"></span><span class="t-light amber"></span><span class="t-light green"></span>
+            <span class="terminal-title">zenlink-send · --json</span>
+          </div>
+          <pre><code><span class="muted">{</span>
+  <span class="key">"protocol"</span>: <span class="str">"zenlink"</span>,
+  <span class="key">"status"</span>: <span class="ok">"ok"</span>,
+  <span class="key">"duration_ms"</span>: <span class="num" data-terminal="duration_ms">—</span>,
+  <span class="key">"throughput_mbps"</span>: <span class="num" data-terminal="sender_mbps">—</span>,
+  <span class="key">"packets_sent"</span>: <span class="num" data-terminal="sender_packets">—</span>,
+  <span class="key">"retransmissions"</span>: <span class="num" data-terminal="retransmissions">—</span>,
+  <span class="key">"rtt_ms"</span>: <span class="num" data-terminal="rtt_ms">—</span>,
+  <span class="key">"cwnd_bytes"</span>: <span class="num" data-terminal="cwnd_bytes">—</span>,
+  <span class="key">"error"</span>: <span class="str">""</span>
+<span class="muted">}</span></code></pre>
+          <div class="terminal-foot">
+            <span><i class="status-dot"></i> SHA-256 verified</span>
+            <span>CRC32 · every packet</span>
+          </div>
+        </div>
+        <div class="float-card float-one">
+          <span class="float-label">selective ack</span>
+          <strong>16 ranges</strong>
+          <small>capped, coalesced, ordered</small>
+        </div>
+        <div class="float-card float-two">
+          <span class="float-label">resume identity</span>
+          <strong>SHA-256</strong>
+          <small>name · size · chunk · hash</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section shell" id="benchmarks">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">01 / Measurements</p>
+          <h2>Measured, not imagined.</h2>
+        </div>
+        <p class="section-note">
+          Every value below comes from a real transfer between the compiled
+          binaries. The dashboard reads the same CSV that ships in the repo.
+        </p>
+      </div>
+
+      <div class="provenance reveal">
+        <span class="chip"><i></i> results/benchmark.csv</span>
+        <span class="chip mono" id="csv-hash">sha256 · loading…</span>
+        <span class="chip">10 MiB payload · 3 runs / scenario</span>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card wide reveal">
+          <header class="card-head">
+            <div>
+              <p class="card-kicker">Throughput</p>
+              <h3>Sender vs receiver by scenario</h3>
+            </div>
+            <span class="card-tag">Mbit/s · mean</span>
+          </header>
+          <div class="chart-wrap tall"><canvas id="throughputChart" aria-label="Throughput benchmark chart"></canvas></div>
+          <p class="card-foot">TCP is shown only on loopback — impaired TCP was not measured locally.</p>
+        </article>
+
+        <article class="card chart-card reveal">
+          <header class="card-head">
+            <div>
+              <p class="card-kicker">Packet loss</p>
+              <h3>Impairment vs recovery</h3>
+            </div>
+            <span class="card-tag">configured</span>
+          </header>
+          <div class="chart-wrap"><canvas id="lossChart" aria-label="Packet loss and retransmission chart"></canvas></div>
+          <p class="card-foot">Configured relay loss (bars) against mean retransmissions (line).</p>
+        </article>
+
+        <article class="card chart-card reveal">
+          <header class="card-head">
+            <div>
+              <p class="card-kicker">Latency</p>
+              <h3>Final RTT estimate</h3>
+            </div>
+            <span class="card-tag">ms · integer</span>
+          </header>
+          <div class="chart-wrap"><canvas id="rttChart" aria-label="Round trip time chart"></canvas></div>
+          <p class="card-foot">Sub-millisecond loopback values appear as 0 in the CLI output.</p>
+        </article>
+
+        <article class="card chart-card wide reveal">
+          <header class="card-head">
+            <div>
+              <p class="card-kicker">Head to head</p>
+              <h3>TCP vs ZenLink · loopback</h3>
+            </div>
+            <div class="segmented" role="group" aria-label="Comparison metric">
+              <button type="button" class="active" data-metric="senderMbps">Throughput</button>
+              <button type="button" data-metric="cpuMs">CPU</button>
+              <button type="button" data-metric="durationMs">Duration</button>
+            </div>
+          </header>
+          <div class="chart-wrap"><canvas id="tcpChart" aria-label="TCP versus ZenLink comparison chart"></canvas></div>
+          <p class="card-foot">Same 10 MiB payload, same host, three runs each. Lower duration and CPU are better.</p>
+        </article>
+      </div>
+
+      <div class="ledger card reveal">
+        <header class="ledger-head">
+          <div>
+            <p class="card-kicker">Run ledger</p>
+            <h3>Every transfer, unfiltered</h3>
+          </div>
+          <div class="ledger-controls">
+            <div class="filters" role="group" aria-label="Filter runs">
+              <button type="button" class="active" data-filter="all">All</button>
+              <button type="button" data-filter="zenlink">ZenLink</button>
+              <button type="button" data-filter="tcp">TCP</button>
+            </div>
+            <a class="text-link" href="../results/benchmark.csv" target="_blank" rel="noopener">Open CSV ↗</a>
+          </div>
+        </header>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="protocol">Protocol</th>
+                <th data-sort="scenario">Scenario</th>
+                <th data-sort="run">Run</th>
+                <th data-sort="sender_mbps" class="num">Sender <span>Mbit/s</span></th>
+                <th data-sort="receiver_mbps" class="num">Receiver <span>Mbit/s</span></th>
+                <th data-sort="sender_duration_ms" class="num">Duration <span>ms</span></th>
+                <th data-sort="retransmissions" class="num">Retrans</th>
+                <th data-sort="rtt_ms" class="num">RTT <span>ms</span></th>
+                <th data-sort="verified">Verify</th>
+              </tr>
+            </thead>
+            <tbody id="run-table"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="table-note">Loading real runs…</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="protocol">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">02 / Engineering</p>
+          <h2>Built for clarity, not magic.</h2>
+        </div>
+        <p class="section-note">Each mechanism is explicit, testable, and documented in the wire spec.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">01</span>
+          <h3>Separate numbering</h3>
+          <p>Packet numbers drive ACKs. Chunk indices and offsets drive file recovery. Retransmissions get a new packet number, never a new identity.</p>
+        </article>
+        <article class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">02</span>
+          <h3>Selective ACKs</h3>
+          <p>The receiver reports up to 16 coalesced received ranges. The sender retransmits only what is actually missing.</p>
+        </article>
+        <article class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">03</span>
+          <h3>Recovery with memory</h3>
+          <p>Packet and time thresholds, RTO with exponential backoff, Karn's algorithm, and NewReno AIMD work together — visibly.</p>
+        </article>
+        <article class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">04</span>
+          <h3>Resumable by design</h3>
+          <p>A checksummed bitmap sidecar records durable chunks. Transfer identity excludes MTU, so a retry can change networks and still resume.</p>
+        </article>
+        <article class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">05</span>
+          <h3>Integrity in layers</h3>
+          <p>CRC32 rejects corrupted datagrams immediately. SHA-256 verifies the complete file before the atomic rename.</p>
+        </article>
+        <article class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">06</span>
+          <h3>Traceable</h3>
+          <p>JSON result lines and JSONL traces expose packets, ACKs, RTT updates, cwnd changes, checkpoints, and failures.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="flow">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">03 / Session</p>
+          <h2>A transfer, end to end.</h2>
+        </div>
+        <p class="section-note">Six steps from first hello to a verified file on disk.</p>
+      </div>
+
+      <ol class="flow-list">
+        <li class="reveal"><span>01</span><div><h3>HELLO</h3><p>Metadata, file hash, preferred MTU, seeded session ID.</p></div></li>
+        <li class="reveal"><span>02</span><div><h3>HELLO_ACK + BITMAP</h3><p>Negotiated MTU, flow window, and durable resume chunks.</p></div></li>
+        <li class="reveal"><span>03</span><div><h3>READY</h3><p>Both sides agree on the transfer plan and start the data phase.</p></div></li>
+        <li class="reveal"><span>04</span><div><h3>DATA ⇄ ACK</h3><p>Selective ranges, RTT samples, congestion and flow control.</p></div></li>
+        <li class="reveal"><span>05</span><div><h3>FIN / FIN_ACK</h3><p>Receiver fsyncs, rehashes, and atomically renames the file.</p></div></li>
+        <li class="reveal"><span>06</span><div><h3>VERIFIED</h3><p>.part and sidecar are removed only after the hash matches.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="section shell" id="limits">
+      <div class="limit-panel reveal">
+        <div>
+          <p class="kicker">04 / Honesty</p>
+          <h2>Known, measured, documented.</h2>
+          <p class="limit-copy">
+            The mixed impairment path delivers about <strong>1.1 Mbit/s</strong>.
+            Delayed datagrams satisfy the packet-count loss threshold, so the
+            congestion window is reduced repeatedly. That result is real and is
+            included in every chart rather than filtered out.
+          </p>
+          <div class="limit-links">
+            <a class="btn btn-ghost" href="../docs/benchmarking.md" target="_blank" rel="noopener">Benchmark methodology</a>
+            <a class="btn btn-ghost" href="../docs/design-decisions.md" target="_blank" rel="noopener">Design decisions</a>
+          </div>
+        </div>
+        <ul class="limit-list">
+          <li><span>macOS</span><p>No unprivileged netem; local impairment uses a userspace UDP relay.</p></li>
+          <li><span>Linux</span><p>tc netem script shipped, but not executed in this workspace.</p></li>
+          <li><span>Security</span><p>No encryption or authentication — integrity only.</p></li>
+          <li><span>BUSY</span><p>Connected UDP filters a second sender with a different source port.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true"><span>Z</span></span>
+        <div><strong>ZenLink</strong><small>Reliable UDP, engineered in the open.</small></div>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="../README.md" target="_blank" rel="noopener">README</a>
+        <a href="../docs/protocol-specification.md" target="_blank" rel="noopener">Protocol</a>
+        <a href="../results/benchmark.csv" target="_blank" rel="noopener">CSV</a>
+        <a href="https://github.com/destined07/ZenLink" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <p class="footer-note">Experimental protocol · version 1 · No TCP under the hood.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This dashboard uses JavaScript to render charts from the real benchmark data.</div>
+  </noscript>
+</body>
+</html>

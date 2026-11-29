@@ -1,0 +1,21 @@
+# Render Blueprint for ZenLink.
+# Uses a Docker build so the C++ toolchain and Node can be installed reliably.
+# The public host/origin must match the URL Render assigned to this service.
+services:
+  - type: web
+    name: zenlink
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    envVars:
+      - key: ZENLINK_HOST
+        value: 0.0.0.0
+      - key: ZENLINK_ALLOW_PUBLIC
+        value: "1"
+      - key: ZENLINK_PUBLIC_HOSTS
+        value: zenlink-28go.onrender.com
+      - key: ZENLINK_ALLOWED_ORIGINS
+        value: https://zenlink-28go.onrender.com
+      - key: ZENLINK_API_TOKEN
+        generateValue: true
