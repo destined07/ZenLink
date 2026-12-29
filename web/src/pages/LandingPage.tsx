@@ -8,7 +8,6 @@ import {
   BenchSection,
   CtaBand,
   FeaturesAccordion,
-  ProblemSection,
   ProductTour,
   SetupSection,
 } from "../components/marketing/LandingSections";
@@ -43,8 +42,6 @@ export function LandingPage() {
 
       <main id="main">
         <HeroSection snapshot={snapshot} />
-
-        <ProblemSection />
 
         <section id="how-it-works" className="relative">
           <div className="page-shell pb-4 pt-20 sm:pt-28">

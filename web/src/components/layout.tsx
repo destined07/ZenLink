@@ -38,7 +38,7 @@ export function Brand({ compact = false, light = false }: { compact?: boolean; l
 }
 
 const PUBLIC_NAV = [
-  { label: "Product", href: "#product" },
+  { label: "Product", href: "#tour" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Under the hood", href: "#under-the-hood" },
   { label: "Setup", href: "#setup" },
@@ -391,7 +391,7 @@ export function AppShell({
         </main>
       </div>
 
-      <footer className="mt-10 border-t border-line/80">
+      <footer className="border-t border-line/80">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted sm:px-6">
           <span>ZenLink · local-only file transfer</span>
           <span>Real engine telemetry · nothing simulated</span>

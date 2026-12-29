@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BenchmarkSnapshot } from "../../lib/types";
 import { findSummary } from "../../lib/benchmarks";
 import { ArrowRightIcon } from "../icons";
@@ -88,7 +88,16 @@ function ProofStrip({ snapshot }: { snapshot: BenchmarkSnapshot | null }) {
 
 export function HeroSection({ snapshot }: { snapshot: BenchmarkSnapshot | null }) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [soundOn, setSoundOn] = useState(false);
   useStageLag(frameRef);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !soundOn;
+    if (soundOn && video.paused) void video.play().catch(() => undefined);
+  }, [soundOn]);
 
   return (
     <section className="relative overflow-x-clip pb-14 pt-[104px] sm:pb-20">
@@ -156,14 +165,38 @@ export function HeroSection({ snapshot }: { snapshot: BenchmarkSnapshot | null }
           <div ref={frameRef} className="hero-sharpen relative z-10 will-change-transform">
             <div className="glass-frame">
               <div className="glass-frame-inner">
-                <img
-                  src="/shots/workspace-live.png"
-                  alt="The ZenLink workspace after a real 6 MiB transfer: a completed job, packet and ACK counters, and an RTT reading from the engine."
-                  width={2880}
-                  height={1800}
-                  loading="eager"
-                  decoding="async"
+                <video
+                  ref={videoRef}
+                  src="/zenlink-promo.mp4"
+                  poster="/shots/workspace-live.png"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-label="ZenLink product film: a 33-second tour of reliable file transfer, selective ACK recovery, verification and benchmark results."
                 />
+                <button
+                  type="button"
+                  onClick={() => setSoundOn((on) => !on)}
+                  aria-pressed={soundOn}
+                  aria-label={soundOn ? "Mute the ZenLink film" : "Unmute the ZenLink film"}
+                  className="absolute bottom-4 right-4 z-[4] inline-flex items-center gap-2 rounded-full border border-white/25 bg-black px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white shadow-lg transition-colors duration-300 hover:border-accent hover:bg-[#151514] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:bottom-5 sm:right-5"
+                >
+                  {soundOn ? (
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                      <path d="M16 9a4 4 0 0 1 0 6" />
+                      <path d="M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                      <path d="m16.5 9.5 5 5M21.5 9.5l-5 5" />
+                    </svg>
+                  )}
+                  {soundOn ? "Sound on" : "Sound off"}
+                </button>
               </div>
             </div>
           </div>
@@ -171,7 +204,7 @@ export function HeroSection({ snapshot }: { snapshot: BenchmarkSnapshot | null }
             className="hero-rise relative z-10 mt-6 text-center font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted"
             style={{ ["--d" as string]: "0.7s" }}
           >
-            The workspace at 127.0.0.1:8000 — every number comes from the running C++ engine
+            ZenLink in motion — every transfer number comes from the running C++ engine
           </p>
         </div>
 

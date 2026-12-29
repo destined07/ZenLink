@@ -289,10 +289,17 @@
       0 1px 4px rgba(26, 26, 26, 0.08);
   }
 
-  .glass-frame-inner img {
+  .glass-frame-inner img,
+  .glass-frame-inner video {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .glass-frame-inner video {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #0a0e10;
   }
 
   /* ── fluted glass backdrop — hoplite's .hg stage geometry ────────────── */

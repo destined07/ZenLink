@@ -3,7 +3,7 @@ import { GitHubIcon } from "../icons";
 
 export function MarketingFooter() {
   return (
-    <footer className="relative mt-4 overflow-hidden rounded-t-[3.5rem] bg-[#111110] text-[#f4f1ea] sm:rounded-t-[5rem]">
+    <footer className="relative overflow-hidden bg-[#111110] text-[#f4f1ea]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -34,7 +34,7 @@ export function MarketingFooter() {
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#f4f1ea]/40">Product</p>
               <div className="mt-4 grid gap-2.5 text-[14px] text-[#f4f1ea]/75">
-                <a href="#product" className="transition-colors hover:text-white">The problem</a>
+                <a href="#tour" className="transition-colors hover:text-white">Product tour</a>
                 <a href="#how-it-works" className="transition-colors hover:text-white">How it works</a>
                 <a href="#under-the-hood" className="transition-colors hover:text-white">Benchmarks</a>
                 <a href="#setup" className="transition-colors hover:text-white">Setup</a>

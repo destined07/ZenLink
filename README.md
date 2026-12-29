@@ -11,6 +11,12 @@ engine telemetry. It is a teaching and prototyping project, not a production
 transport replacement. Every transfer and performance number shown in the UI comes
 from a running process or a committed artifact — never from a mock.
 
+<p align="center">
+  <video src="web/public/zenlink-promo.mp4" poster="web/public/shots/workspace-live.png" controls muted loop playsinline width="100%"></video>
+</p>
+
+<p align="center"><sub><a href="web/public/zenlink-promo.mp4">Watch the 33-second ZenLink film (MP4)</a></sub></p>
+
 ## Engineering highlights
 
 - **Protocol from scratch (C++17):** session handshake, framed packets with CRC,

@@ -16,74 +16,7 @@ import {
   UploadIcon,
 } from "../icons";
 import { Reveal } from "./Reveal";
-import { ConcaveBottom, ConcaveTop, CopyButton } from "./Chrome";
-
-/* ────────────────────────────── problem ────────────────────────────── */
-
-export function ProblemSection() {
-  const ordinary = ["Packet lost", "Sender waits", "Connection drops", "Start from zero"];
-  const zenlink = ["Packet lost", "Selective ACK", "Resend the gap", "Resume", "SHA-256 match"];
-
-  return (
-    <section id="product" className="relative bg-surface">
-      <ConcaveTop />
-      <div className="page-shell py-20 sm:py-28">
-        <Reveal className="max-w-3xl">
-          <p className="eyebrow">The problem</p>
-          <h2 className="headline mt-5 text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08]">
-            One dropped packet shouldn&apos;t cost you <span className="text-accent">the whole file.</span>
-          </h2>
-          <p className="lede mt-6 max-w-[56ch]">
-            A flaky Wi-Fi router or a congested uplink is enough to kill a long upload. Most tools
-            make you start again from zero, and plenty of them never check whether the bytes that
-            landed are the bytes you sent.
-          </p>
-        </Reveal>
-
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
-          <Reveal delay={60} className="rounded-[28px] border border-line bg-canvas/70 p-7 sm:p-9">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted">Ordinary transfer</p>
-            <ol className="mt-7 flex flex-col items-start">
-              {ordinary.map((step, i) => (
-                <li key={step} className="flex flex-col items-start">
-                  <span className="flex h-10 items-center gap-2.5 rounded-full border border-line bg-white px-4 text-[14px] text-secondary">
-                    <span className="font-mono text-[10px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-                    {step}
-                  </span>
-                  {i < ordinary.length - 1 && <span className="ml-5 h-3 w-px bg-line" aria-hidden="true" />}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-7 max-w-[40ch] text-[15px] leading-relaxed text-secondary">
-              The failure shows up at the very end, after the whole wait.
-            </p>
-          </Reveal>
-
-          <Reveal delay={140} className="rounded-[28px] border border-accent/20 bg-white p-7 shadow-float sm:p-9">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-accent">With ZenLink</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-3">
-              {zenlink.map((step, i) => (
-                <span key={step} className="inline-flex items-center gap-2">
-                  <span className="inline-flex h-10 items-center gap-2 rounded-full border border-accent/25 bg-[#effcfe] px-4 text-[14px] font-medium text-ink">
-                    <span className="font-mono text-[10px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    {step}
-                  </span>
-                  {i < zenlink.length - 1 && <ArrowRightIcon className="h-4 w-4 text-accent/60" aria-hidden="true" />}
-                </span>
-              ))}
-            </div>
-            <p className="mt-7 max-w-[42ch] text-[15px] leading-relaxed text-secondary">
-              Missing chunks get resent with fresh packet numbers. The rest of the file stays exactly
-              where it was. When local verification isn&apos;t possible, the app says so instead of
-              guessing.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-      <ConcaveBottom />
-    </section>
-  );
-}
+import { CopyButton } from "./Chrome";
 
 /* ────────────────────────────── product tour ────────────────────────────── */
 
@@ -127,7 +60,7 @@ export function ProductTour() {
   const current = TOUR[active];
 
   return (
-    <section className="page-shell py-20 sm:py-28">
+    <section id="tour" className="page-shell scroll-mt-24 py-20 sm:py-28">
       <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <p className="eyebrow">A look inside</p>
