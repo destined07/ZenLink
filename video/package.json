@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts ZenLinkPromo out/zenlink-promo.mp4 --codec=h264 --crf=14 --audio-bitrate=256k --concurrency=6 --log=error",
+    "render": "remotion render src/index.ts ZenLinkPromo renders/zenlink-promo.mp4 --codec=h264 --crf=14 --audio-bitrate=256k --concurrency=6 --log=error",
     "stills": "./render_stills.sh",
     "music": "python3 music/make_music.py"
   },

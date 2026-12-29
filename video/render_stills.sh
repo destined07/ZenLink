@@ -2,7 +2,7 @@
 # Renders one review still per scene. Usage: ./render_stills.sh
 set -euo pipefail
 cd "$(dirname "$0")"
-mkdir -p out/stills
+mkdir -p renders/stills
 frames=(
   "01-intro:150"
   "02-value:350"
@@ -21,6 +21,6 @@ for entry in "${frames[@]}"; do
   name="${entry%%:*}"
   f="${entry##*:}"
   echo "→ $name (frame $f)"
-  npx remotion still src/index.ts ZenLinkPromo "out/stills/$name.png" --frame="$f" --log=error >/dev/null
+  npx remotion still src/index.ts ZenLinkPromo "renders/stills/$name.png" --frame="$f" --log=error >/dev/null
 done
-echo "done: out/stills"
+echo "done: renders/stills"

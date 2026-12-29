@@ -2,13 +2,15 @@
 
 1920×1080, 60 FPS, 2,160 frames. Built entirely in Remotion (React + TypeScript) with an original synthesized music bed. No stock footage, no AI video, no invented numbers.
 
+Rendered deliverables live in `renders/`: `zenlink-promo.mp4` and one still per scene in `renders/stills/`.
+
 ## Commands
 
 ```bash
 npm install
 npm run studio        # live preview
-npm run render        # out/zenlink-promo.mp4
-./render_stills.sh    # one review still per scene in out/stills/
+npm run render        # renders/zenlink-promo.mp4
+./render_stills.sh    # one review still per scene in renders/stills/
 python3 music/make_music.py   # regenerate public/music.wav
 ```
 
