@@ -86,7 +86,7 @@ export function EngineeringSetup() {
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
         <span>
           <span className="eyebrow text-accent">Run it yourself</span>
-          <span className="mt-2 block font-display text-lg font-semibold">Setup from source</span>
+          <span className="mt-2 block text-lg font-semibold">Setup from source</span>
           <span className="mt-1 block text-sm text-secondary">
             Prerequisites, commands, configuration and the public repository.
           </span>
@@ -98,7 +98,7 @@ export function EngineeringSetup() {
 
       <div className="mt-7 grid gap-6 lg:grid-cols-2">
         <div>
-          <h3 className="font-display font-semibold">Prerequisites</h3>
+          <h3 className="font-semibold">Prerequisites</h3>
           <ul className="mt-3 grid gap-2 text-sm text-secondary">
             {PREREQUISITES.map((item) => (
               <li key={item} className="flex gap-2">
@@ -119,7 +119,7 @@ export function EngineeringSetup() {
         </div>
 
         <div>
-          <h3 className="font-display font-semibold">Configuration</h3>
+          <h3 className="font-semibold">Configuration</h3>
           <ul className="mt-3 grid gap-2 text-sm text-secondary">
             {NOTES.map((item) => (
               <li key={item} className="flex gap-2">

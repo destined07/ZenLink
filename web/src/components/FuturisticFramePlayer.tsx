@@ -309,7 +309,7 @@ function ScrollDrivenPlayer() {
         {/* Top Header Bar */}
         <div className="z-20 flex items-center justify-between border-b border-white/10 bg-[#0c0d10]/80 px-6 py-3 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="h-2 w-2 rounded-full bg-[#2563EB] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#0e9fb8] animate-pulse" />
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/70">
               3D Protocol Engine · Kinetic Simulation
             </span>
@@ -334,7 +334,7 @@ function ScrollDrivenPlayer() {
         <div className="z-20 h-[2px] w-full bg-white/10">
           <div
             ref={progressBarRef}
-            className="h-full bg-[#2563EB] transition-none"
+            className="h-full bg-[#0e9fb8] transition-none"
             style={{ width: "0%" }}
           />
         </div>
@@ -354,7 +354,7 @@ function ScrollDrivenPlayer() {
               <div className="flex items-center justify-between gap-2">
                 <div
                   ref={eyebrowRef}
-                  className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#60a5fa]"
+                  className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#7ddff0]"
                 >
                   {PHASES[0].eyebrow}
                 </div>
@@ -368,7 +368,7 @@ function ScrollDrivenPlayer() {
 
               <h3
                 ref={headlineRef}
-                className="mt-2 font-display text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white"
+                className="mt-2 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-white"
               >
                 {PHASES[0].headline}
               </h3>
@@ -387,7 +387,7 @@ function ScrollDrivenPlayer() {
                 >
                   {PHASES[0].tag}
                 </code>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[#2563EB]">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-[#0e9fb8]">
                   Scroll-Linked Sync
                 </span>
               </div>
@@ -401,7 +401,7 @@ function ScrollDrivenPlayer() {
             Scroll down to advance simulation · Scroll up to reverse
           </span>
           <div className="flex items-center gap-2">
-            <span className="inline-block animate-bounce text-[#60a5fa]">↓</span>
+            <span className="inline-block animate-bounce text-[#7ddff0]">↓</span>
             <span className="font-mono text-[10px] uppercase tracking-widest text-white/70">
               Interactive 3D Reel
             </span>
@@ -418,8 +418,8 @@ function ReducedMotionView() {
   return (
     <section className="bg-[#0c0d10] py-20 px-6 text-[#fcfcfd]">
       <div className="mx-auto max-w-5xl">
-        <div className="eyebrow text-[#60a5fa] mb-2">3D Protocol Engine · Kinetic Simulation</div>
-        <h2 className="font-display text-3xl font-semibold sm:text-4xl text-white">
+        <div className="eyebrow text-[#7ddff0] mb-2">3D Protocol Engine · Kinetic Simulation</div>
+        <h2 className="text-3xl font-semibold sm:text-4xl text-white">
           A three-dimensional look at wire reliability.
         </h2>
         <p className="mt-4 max-w-2xl text-white/70">
@@ -444,7 +444,7 @@ function ReducedMotionView() {
             max={TOTAL_FRAMES - 1}
             value={activeFrame}
             onChange={(e) => setActiveFrame(Number(e.target.value))}
-            className="w-64 accent-[#2563EB]"
+            className="w-64 accent-[#0e9fb8]"
             aria-label="Frame scrubber"
           />
         </div>

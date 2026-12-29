@@ -39,42 +39,42 @@ const SCENES = [
     headline: "Every transfer starts with a file.",
     sub: "A transfer session opens. The file is indexed, chunked, and queued for delivery.",
     tag: "SESSION_OPEN",
-    color: "#2563EB",
+    color: "#0e7490",
   },
   {
     eyebrow: "Scene 2 · Transmission",
     headline: "Your data travels one packet at a time.",
     sub: "Each datagram carries a packet number so the receiver can order and acknowledge arrivals.",
     tag: "DATA_PKT",
-    color: "#2563EB",
+    color: "#0e7490",
   },
   {
     eyebrow: "Scene 3 · Disruption",
     headline: "But networks aren't always reliable.",
     sub: "Packet loss, reordering, and delay are real. Some datagrams never reach the receiver.",
     tag: "PKT_LOST",
-    color: "#dc2626",
+    color: "#b91c1c",
   },
   {
     eyebrow: "Scene 4 · Recovery",
     headline: "ZenLink finds what's missing. And sends it again.",
     sub: "Selective ACK ranges expose gaps. Missing chunks are retransmitted with fresh packet numbers.",
     tag: "RETRANSMIT",
-    color: "#2563EB",
+    color: "#0e7490",
   },
   {
     eyebrow: "Scene 5 · Continuation",
     headline: "No unnecessary restarts. Just reliable recovery.",
     sub: "The receiver's bitmap fills in. Progress continues from verified checkpoints — not from zero.",
     tag: "RESUME",
-    color: "#16a34a",
+    color: "#15803d",
   },
   {
     eyebrow: "Scene 6 · Verification",
     headline: "Delivered. Verified. Complete.",
     sub: "SHA-256 of the received file is compared against the source digest. Only then does ZenLink report success.",
     tag: "SHA256_OK",
-    color: "#16a34a",
+    color: "#15803d",
   },
 ] as const;
 
@@ -99,16 +99,16 @@ const sceneLocal = (si: number, p: number) => clamp(p - si, 0, 1);
 
 // ─── brand tokens ─────────────────────────────────────────────────────────────
 const B = {
-  accent:    "#2563EB",
-  success:   "#16a34a",
-  danger:    "#dc2626",
-  muted:     "#5C5C5C",
-  line:      "#DDDDDD",
-  surface:   "#F4F3F4",
-  ink:       "#141314",
-  canvas:    "#FCFCFD",
-  successBg: "#f0fdf4",
-  dangerBg:  "#fef2f2",
+  accent:    "#0e7490",
+  success:   "#15803d",
+  danger:    "#b91c1c",
+  muted:     "#85817a",
+  line:      "#e6e2d9",
+  surface:   "#f4f1ea",
+  ink:       "#171717",
+  canvas:    "#fcfbf9",
+  successBg: "#effaf1",
+  dangerBg:  "#fdf1ee",
 } as const;
 
 // ─── canvas 2D drawing helpers ────────────────────────────────────────────────
@@ -474,7 +474,7 @@ function ReducedMotionFallback() {
     >
       <div className="page-shell py-20">
         <div className="eyebrow text-accent">Protocol illustration · not a live capture</div>
-        <h2 className="font-display text-3xl font-semibold sm:text-4xl mt-3 max-w-2xl">
+        <h2 className="text-3xl font-semibold sm:text-4xl mt-3 max-w-2xl">
           Reliability in motion.
         </h2>
         <p className="mt-4 max-w-2xl text-secondary">
@@ -487,7 +487,7 @@ function ReducedMotionFallback() {
           {SCENES.map((scene, i) => (
             <div key={i} className="rounded-panel border border-line bg-white p-5">
               <div className="eyebrow">{scene.eyebrow}</div>
-              <div className="mt-2 font-display font-semibold text-sm leading-snug">
+              <div className="mt-2 font-semibold text-sm leading-snug">
                 {scene.headline}
               </div>
               <p className="mt-2 text-xs text-secondary leading-relaxed">{scene.sub}</p>
@@ -530,7 +530,7 @@ function ReliabilityStoryInner() {
   const updateDots = useCallback((idx: number) => {
     dotRefs.current.forEach((el, i) => {
       if (!el) return;
-      el.style.backgroundColor = i === idx ? "#2563EB" : "#DDDDDD";
+      el.style.backgroundColor = i === idx ? "#0e7490" : "#e6e2d9";
       el.style.transform = i === idx ? "scale(1.5)" : "scale(1)";
     });
   }, []);
@@ -643,7 +643,7 @@ function ReliabilityStoryInner() {
             >
               {scene.eyebrow}
             </div>
-            <h2 className="mt-3 font-display text-xl sm:text-2xl lg:text-3xl font-semibold leading-tight tracking-tight max-w-xs sm:max-w-sm transition-all duration-300">
+            <h2 className="mt-3 text-xl sm:text-2xl lg:text-3xl font-semibold leading-tight tracking-tight max-w-xs sm:max-w-sm transition-all duration-300">
               {scene.headline}
             </h2>
             <p className="mt-3 text-secondary text-sm leading-relaxed max-w-xs sm:max-w-sm transition-all duration-300">
@@ -665,8 +665,8 @@ function ReliabilityStoryInner() {
                   ref={(el) => { dotRefs.current[i] = el; }}
                   className="h-1.5 w-1.5 rounded-full"
                   style={{
-                    backgroundColor: "#DDDDDD",
-                    transition: "background-color 0.3s ease, transform 0.3s ease",
+                    backgroundColor: "#e6e2d9",
+                    transition: "background-color 0.3s cubic-bezier(0.22,1,0.36,1), transform 0.3s cubic-bezier(0.22,1,0.36,1)",
                   }}
                 />
               ))}
@@ -682,8 +682,8 @@ function ReliabilityStoryInner() {
                 display: "block",
                 width: "100%",
                 height: "100%",
-                maxWidth: "660px",
-                maxHeight: "360px",
+                maxWidth: "820px",
+                maxHeight: "440px",
                 objectFit: "contain",
               }}
               aria-hidden="true"

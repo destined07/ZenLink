@@ -16,7 +16,7 @@ export function Panel({
     <section className="panel p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-semibold tracking-tight">{title}</h2>
+          <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
           {subtitle && <p className="mt-1 max-w-2xl text-sm text-muted">{subtitle}</p>}
         </div>
         {actions}
@@ -36,10 +36,10 @@ export function Stat({
   hint?: string;
 }) {
   return (
-    <div className="rounded-xl border border-line bg-[#fbfbfc] p-4">
+    <div className="rounded-2xl border border-line bg-white p-4 shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(26,26,26,.03)]">
       <div className="label !mb-2">{label}</div>
-      <div className="metric">{value}</div>
-      {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
+      <div className="metric text-ink">{value}</div>
+      {hint && <div className="mt-1.5 text-[12px] text-muted">{hint}</div>}
     </div>
   );
 }
@@ -53,10 +53,10 @@ export function Badge({
 }) {
   const classes =
     tone === "accent"
-      ? "border-accent/30 bg-[#eff4ff] text-[#1e40af]"
+      ? "border-[#bfe5cd] bg-[#effaf2] text-[#1f7a45]"
       : tone === "warn"
-        ? "border-[#e3b341] bg-[#fff8e6] text-[#6b4e00]"
-        : "border-line bg-[#f5f5f7] text-ink";
+        ? "border-[#7ddff0] bg-[#effcfe] text-[#0b5563]"
+        : "border-line bg-[#f6f6f4] text-secondary";
   return <span className={`badge ${classes}`}>{children}</span>;
 }
 
@@ -164,14 +164,10 @@ export function SectionHeading({
   children: ReactNode;
 }) {
   return (
-    <header className="mb-9">
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-[#eff4ff] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1e40af]">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-        {eyebrow}
-      </div>
-      <h1 className="max-w-4xl font-display text-[2rem] font-semibold leading-[1.08] sm:text-[2.6rem]">{title}</h1>
-      <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted">{children}</p>
-      <div className="hairline mt-7" />
+    <header className="mb-8">
+      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
+      <h1 className="mt-2.5 max-w-4xl text-[clamp(1.6rem,3vw,2rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-ink">{title}</h1>
+      <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-secondary">{children}</p>
     </header>
   );
 }

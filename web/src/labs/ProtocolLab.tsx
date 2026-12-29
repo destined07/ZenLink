@@ -140,9 +140,9 @@ export function ProtocolLab() {
                 </div>
               ))}
             </div>
-            <div className="mt-5 rounded-xl border border-[#e3b341] bg-[#fff8e6] p-4">
+            <div className="mt-5 rounded-xl border border-[#7ddff0] bg-[#effcfe] p-4">
               <h3 className="font-semibold">Documented limitations</h3>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#5c4600]">
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#0b5563]">
                 {data.limitations.map((item) => <li key={item}>{text(item)}</li>)}
               </ul>
             </div>

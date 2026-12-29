@@ -468,7 +468,7 @@ export function LiveTransferWorkspace() {
     <section className="mt-12" aria-labelledby="live-transfer-heading">
       <div className="mb-6">
         <div className="eyebrow text-accent">Live transfer telemetry</div>
-        <h2 id="live-transfer-heading" className="mt-2 font-display text-2xl font-semibold tracking-tight">
+        <h2 id="live-transfer-heading" className="mt-2 text-2xl font-semibold tracking-tight">
           Transfer workspace
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-secondary">
@@ -502,7 +502,7 @@ export function LiveTransferWorkspace() {
                           setSelectedKey(session.key);
                           setFilter("");
                         }}
-                        className={`flex w-full min-w-0 flex-col rounded-lg border p-3 text-left transition-colors ${active ? "border-accent bg-[#eff4ff]" : "border-line hover:bg-[#f6f6f8]"}`}
+                        className={`flex w-full min-w-0 flex-col rounded-lg border p-3 text-left transition-colors ${active ? "border-accent bg-[#e6f8fc]" : "border-line hover:bg-[#f6f6f8]"}`}
                       >
                         <span className="flex min-w-0 items-start justify-between gap-3">
                           <span className="flex min-w-0 items-center gap-2">
@@ -558,7 +558,7 @@ export function LiveTransferWorkspace() {
                   <Detail label="Duration" value={elapsedBetween(selected.startedAt, selected.endedAt)} />
                 </dl>
                 {selected.error && (
-                  <p role="status" className="mt-4 rounded-lg border border-[#e3b341] bg-[#fff8e6] p-3 text-sm text-[#6b4e00]">
+                  <p role="status" className="mt-4 rounded-lg border border-[#7ddff0] bg-[#effcfe] p-3 text-sm text-[#0b5563]">
                     {selected.error}
                   </p>
                 )}

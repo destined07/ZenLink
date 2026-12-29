@@ -57,14 +57,44 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="ZenLink", version="1.0.0", lifespan=lifespan)
 
 
+# The hosted storefront probes this single endpoint cross-origin to decide
+# whether the local node is running. It carries no secrets, so it is the only
+# route with a permissive CORS policy; everything else keeps the strict
+# local-origin rule below.
+_HEALTH_PATHS = {"/api/health"}
+
+
+def _health_cors_headers(request: Request) -> dict[str, str]:
+    headers = {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+        "Access-Control-Max-Age": "600",
+        "Access-Control-Allow-Private-Network": "true",
+    }
+    if request.headers.get("access-control-request-private-network") == "true":
+        headers["Access-Control-Allow-Private-Network"] = "true"
+    return headers
+
+
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     host = request.headers.get("host")
     origin = request.headers.get("origin")
+    path = request.url.path
     if not is_allowed_host(host):
         if PUBLIC_DEPLOYMENT:
             print(f"Rejected Host header: {host!r}", flush=True)
         return forbidden("Host must be localhost or 127.0.0.1")
+    if path in _HEALTH_PATHS:
+        if request.method == "OPTIONS":
+            return JSONResponse({}, status_code=204, headers=_health_cors_headers(request))
+        response = await call_next(request)
+        response.headers.update(_health_cors_headers(request))
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        return response
     if not is_allowed_origin(origin):
         if PUBLIC_DEPLOYMENT:
             print(f"Rejected Origin header: {origin!r}", flush=True)
@@ -397,6 +427,18 @@ async def client_config(request: Request) -> dict[str, Any]:
         "defaults": TransferOptions().model_dump(),
         "receiver_defaults": ReceiverOptions().model_dump(),
     }
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+@app.get("/install.sh")
+async def install_script() -> FileResponse:
+    """Serve the one-command installer from the same origin as the storefront."""
+    script = REPO_ROOT / "install.sh"
+    if not script.is_file():
+        raise HTTPException(status_code=404, detail="installer not found")
+    return FileResponse(script, media_type="text/x-shellscript", filename="install.sh")
 
 
 if WEB_DIST.is_dir():

@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""ZenLink launcher — serve, open, stop, status, send, receive.
+
+A thin, dependency-free wrapper over the local API. The heavy lifting (C++
+sender/receiver, FastAPI control plane) lives in the repo; this CLI starts it,
+stores the per-launch token in the runtime directory, and talks to the same
+HTTP endpoints the workspace uses.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import secrets
+import signal
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import webbrowser
+from pathlib import Path
+from typing import Any
+
+DEFAULT_PORT = 8000
+LOOPBACK = "127.0.0.1"
+
+
+def find_root() -> Path:
+    """Repo root: the checkout containing this script, or ~/.zenlink for the symlink."""
+    here = Path(__file__).resolve()
+    for candidate in (here.parent.parent, Path.home() / ".zenlink"):
+        if (candidate / "api" / "app.py").is_file() and (candidate / "scripts" / "run_api.py").is_file():
+            return candidate
+    sys.stderr.write("zenlink: cannot locate the ZenLink installation. Re-run install.sh.\n")
+    raise SystemExit(1)
+
+
+ROOT = find_root()
+RUNTIME_DIR = Path(os.environ.get("ZENLINK_RUNTIME_DIR", ROOT / "api" / "runtime")).resolve()
+STATE_FILE = RUNTIME_DIR / "node.json"
+VENV_PYTHON = ROOT / ".venv" / "bin" / "python"
+PYTHON = VENV_PYTHON if VENV_PYTHON.is_file() else Path(sys.executable)
+
+
+def port() -> int:
+    return int(os.environ.get("ZENLINK_PORT") or DEFAULT_PORT)
+
+
+def base_url(port_value: int | None = None) -> str:
+    return f"http://{LOOPBACK}:{port_value or port()}"
+
+
+# ── state ────────────────────────────────────────────────────────────────────
+
+
+def read_state() -> dict[str, Any]:
+    try:
+        return json.loads(STATE_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def write_state(state: dict[str, Any]) -> None:
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state))
+    os.chmod(tmp, 0o600)
+    tmp.replace(STATE_FILE)
+
+
+def clear_state() -> None:
+    try:
+        STATE_FILE.unlink()
+    except FileNotFoundError:
+        pass
+
+
+def pid_alive(pid: int | None) -> bool:
+    if not pid:
+        return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def healthy(port_value: int | None = None, timeout: float = 0.8) -> bool:
+    try:
+        with urllib.request.urlopen(f"{base_url(port_value)}/api/health", timeout=timeout) as response:
+            body = json.loads(response.read().decode("utf-8"))
+        return response.status == 200 and body.get("status") == "ok" and body.get("protocol") == "zenlink"
+    except Exception:
+        return False
+
+
+def wait_healthy(port_value: int, seconds: float = 30.0) -> bool:
+    deadline = time.time() + seconds
+    while time.time() < deadline:
+        if healthy(port_value):
+            return True
+        time.sleep(0.25)
+    return False
+
+
+# ── http helpers ─────────────────────────────────────────────────────────────
+
+
+def api(
+    method: str,
+    path: str,
+    *,
+    token: str,
+    port_value: int,
+    json_body: dict[str, Any] | None = None,
+    multipart: tuple[str, Path] | None = None,
+    fields: dict[str, str] | None = None,
+    timeout: float = 60.0,
+) -> Any:
+    url = f"{base_url(port_value)}{path}"
+    headers = {"X-ZenLink-Token": token}
+    data: bytes | None = None
+    if json_body is not None:
+        data = json.dumps(json_body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    elif multipart is not None:
+        field, file_path = multipart
+        boundary = f"----zenlink{secrets.token_hex(12)}"
+        chunks: list[bytes] = []
+        chunks.append(f"--{boundary}\r\n".encode())
+        chunks.append(
+            f'Content-Disposition: form-data; name="{field}"; filename="{file_path.name}"\r\n'.encode()
+        )
+        chunks.append(b"Content-Type: application/octet-stream\r\n\r\n")
+        chunks.append(file_path.read_bytes())
+        chunks.append(f"\r\n--{boundary}--\r\n".encode())
+        data = b"".join(chunks)
+        headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
+    elif fields is not None:
+        boundary = f"----zenlink{secrets.token_hex(12)}"
+        parts: list[bytes] = []
+        for name, value in fields.items():
+            parts.append(f"--{boundary}\r\n".encode())
+            parts.append(f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode())
+            parts.append(str(value).encode("utf-8"))
+            parts.append(b"\r\n")
+        parts.append(f"--{boundary}--\r\n".encode())
+        data = b"".join(parts)
+        headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
+    request = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            raw = response.read().decode("utf-8")
+        return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        try:
+            detail = json.loads(detail).get("detail", detail)
+        except ValueError:
+            pass
+        raise SystemExit(f"zenlink: API error {exc.code}: {detail}") from None
+    except urllib.error.URLError as exc:
+        raise SystemExit(f"zenlink: cannot reach {url}: {exc.reason}") from None
+
+
+def require_token() -> str:
+    state = read_state()
+    token = state.get("token")
+    if not token:
+        raise SystemExit(
+            "zenlink: the local node was started outside this launcher and its token is unknown.\n"
+            "         stop it, then run `zenlink open` (or `zenlink serve`) once."
+        )
+    return str(token)
+
+
+# ── server lifecycle ─────────────────────────────────────────────────────────
+
+
+def spawn_server(port_value: int, token: str) -> int:
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env["ZENLINK_HOST"] = LOOPBACK
+    env["ZENLINK_PORT"] = str(port_value)
+    env["ZENLINK_API_TOKEN"] = token
+    env["ZENLINK_RUNTIME_DIR"] = str(RUNTIME_DIR)
+    log_path = RUNTIME_DIR / "node.log"
+    log = log_path.open("ab")
+    process = subprocess.Popen(
+        [str(PYTHON), str(ROOT / "scripts" / "run_api.py")],
+        cwd=str(ROOT),
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=log,
+        stderr=log,
+        start_new_session=True,
+    )
+    return process.pid
+
+
+def ensure_running(*, announce: bool = True) -> tuple[int, str]:
+    port_value = port()
+    if healthy(port_value):
+        state = read_state()
+        token = state.get("token")
+        if not token:
+            raise SystemExit(
+                "zenlink: a local node is already answering on "
+                f"{base_url(port_value)} but its token was not created by this launcher.\n"
+                "         stop that process, then run `zenlink open`."
+            )
+        return port_value, str(token)
+
+    token = secrets.token_urlsafe(24)
+    pid = spawn_server(port_value, token)
+    write_state({"pid": pid, "port": port_value, "token": token, "started_at": time.time()})
+    if not wait_healthy(port_value, seconds=40.0):
+        sys.stderr.write(f"zenlink: local node did not start; see {RUNTIME_DIR / 'node.log'}\n")
+        raise SystemExit(1)
+    if announce:
+        displayed = "http://127.0.0.1:8000" if port_value == DEFAULT_PORT else base_url(port_value)
+        print(f"zenlink: local node ready at {displayed}")
+    return port_value, token
+
+
+# ── commands ─────────────────────────────────────────────────────────────────
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    port_value = args.port or port()
+    if healthy(port_value):
+        state = read_state()
+        if state.get("token"):
+            print(f"zenlink: already running at {base_url(port_value)}")
+            return 0
+        raise SystemExit(
+            f"zenlink: something else is already serving {base_url(port_value)}. Stop it first."
+        )
+    token = secrets.token_urlsafe(24)
+    write_state({"pid": os.getpid(), "port": port_value, "token": token, "started_at": time.time()})
+    env = os.environ.copy()
+    env["ZENLINK_HOST"] = LOOPBACK
+    env["ZENLINK_PORT"] = str(port_value)
+    env["ZENLINK_API_TOKEN"] = token
+    env["ZENLINK_RUNTIME_DIR"] = str(RUNTIME_DIR)
+    print(f"zenlink: serving {base_url(port_value)}  (token stored in {STATE_FILE})", flush=True)
+    print("zenlink: press Ctrl-C to stop", flush=True)
+    try:
+        return subprocess.call([str(PYTHON), str(ROOT / "scripts" / "run_api.py")], cwd=str(ROOT), env=env)
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        state = read_state()
+        if state.get("pid") == os.getpid():
+            clear_state()
+
+
+def cmd_open(args: argparse.Namespace) -> int:
+    port_value, _ = ensure_running()
+    url = base_url(port_value)
+    print(f"zenlink: opening {url}")
+    if not args.no_browser:
+        try:
+            webbrowser.open(url)
+        except Exception:
+            print(f"zenlink: open {url} in your browser")
+    return 0
+
+
+def cmd_stop(_: argparse.Namespace) -> int:
+    state = read_state()
+    pid = state.get("pid")
+    if not pid_alive(pid):
+        clear_state()
+        print("zenlink: no local node started by the launcher is running.")
+        return 0
+    assert pid is not None
+    try:
+        os.kill(int(pid), signal.SIGTERM)
+    except OSError:
+        pass
+    for _ in range(40):
+        if not pid_alive(pid):
+            break
+        time.sleep(0.1)
+    clear_state()
+    print(f"zenlink: stopped local node (pid {pid})")
+    return 0
+
+
+def cmd_status(_: argparse.Namespace) -> int:
+    port_value = port()
+    up = healthy(port_value)
+    state = read_state()
+    print(f"node:    {'running' if up else 'stopped'}  {base_url(port_value)}")
+    print(f"root:    {ROOT}")
+    print(f"runtime: {RUNTIME_DIR}")
+    if state.get("token"):
+        print(f"token:   stored in {STATE_FILE}")
+    return 0 if up else 1
+
+
+TERMINAL = {"succeeded", "completed", "failed", "cancelled", "stopped", "error"}
+
+
+def cmd_send(args: argparse.Namespace) -> int:
+    source = Path(args.file).expanduser()
+    if not source.is_file():
+        raise SystemExit(f"zenlink: not a file: {source}")
+    port_value, token = ensure_running()
+
+    options: dict[str, Any] = {"protocol": "zenlink", "trace": True}
+    if args.to:
+        if ":" not in args.to:
+            raise SystemExit("zenlink: --to expects host:port")
+        host, _, port_text = args.to.rpartition(":")
+        try:
+            destination_port = int(port_text)
+        except ValueError:
+            raise SystemExit("zenlink: --to expects host:port") from None
+        options["destination_host"] = host or LOOPBACK
+        options["destination_port"] = destination_port
+        options["managed_receiver"] = False
+    else:
+        options["managed_receiver"] = True
+        options["destination_host"] = LOOPBACK
+    if args.chunk_size:
+        options["chunk_size"] = args.chunk_size
+    if args.mtu:
+        options["mtu"] = args.mtu
+
+    size_mb = source.stat().st_size / (1024 * 1024)
+    print(f"zenlink: uploading {source.name} ({size_mb:.2f} MiB)…")
+    upload = api("POST", "/api/uploads", token=token, port_value=port_value, multipart=("file", source))
+    job = api(
+        "POST",
+        "/api/transfers",
+        token=token,
+        port_value=port_value,
+        fields={"upload_id": upload["id"], "filename": source.name, "options_json": json.dumps(options)},
+    )
+    job_id = job["id"]
+    last_status = ""
+    while True:
+        current = api("GET", f"/api/transfers/{job_id}", token=token, port_value=port_value)
+        status = str(current.get("status", ""))
+        line = (
+            f"\rzenlink: {status:<10} {current.get('progress_percent', 0):5.1f}%  "
+            f"{current.get('throughput_mbps', 0):8.2f} Mbit/s"
+        )
+        sys.stdout.write(line + " " * 6)
+        sys.stdout.flush()
+        last_status = status
+        if status.lower() in TERMINAL:
+            break
+        time.sleep(0.4)
+    print()
+    result = current.get("result") if isinstance(current.get("result"), dict) else {}
+    verified = result.get("verified")
+    if last_status.lower() in {"succeeded", "completed"} and verified is not False:
+        verdict = "SHA-256 verified" if verified else "engine reported sender success (remote destination, local verification not possible)" if verified is None else "unverified"
+        print(f"zenlink: done — {verdict}")
+        return 0
+    print(f"zenlink: transfer {last_status}: {current.get('error') or 'see workspace for details'}")
+    return 1
+
+
+def cmd_receive(args: argparse.Namespace) -> int:
+    port_value, token = ensure_running()
+    wanted = args.port or 19000
+    job = api(
+        "POST",
+        "/api/receivers",
+        token=token,
+        port_value=port_value,
+        json_body={"port": wanted, "trace": True},
+    )
+    job_id = job["id"]
+    print(f"zenlink: receiver listening (requested UDP {wanted}); waiting for a sender…", flush=True)
+    print(f"zenlink: send with:  zenlink send <file> --to 127.0.0.1:<bound-port>", flush=True)
+    interrupted = False
+    try:
+        bound_printed = False
+        while True:
+            current = api("GET", f"/api/receivers/{job_id}", token=token, port_value=port_value)
+            status = str(current.get("status", ""))
+            bound = current.get("bound_port")
+            if bound and not bound_printed:
+                print(f"zenlink: bound UDP port {bound}", flush=True)
+                bound_printed = True
+            if status.lower() in TERMINAL:
+                break
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        interrupted = True
+        try:
+            api("DELETE", f"/api/receivers/{job_id}", token=token, port_value=port_value)
+        except SystemExit:
+            pass
+        print("\nzenlink: receiver stopped")
+        return 130
+    if interrupted:
+        return 130
+    status = str(current.get("status", ""))
+    if status.lower() in {"succeeded", "completed"}:
+        filename = current.get("filename") or ""
+        output_dir = str(current.get("output_dir") or "")
+        if output_dir and filename:
+            base = Path(output_dir)
+            absolute = (base if base.is_absolute() else RUNTIME_DIR / base) / filename
+            print(f"zenlink: received {filename} ({current.get('file_size', 0)} bytes) → {absolute}")
+        else:
+            print("zenlink: receiver finished")
+        if current.get("engine_verified") is False:
+            print("zenlink: warning — engine verification did not pass")
+            return 1
+        return 0
+    print(f"zenlink: receiver {status}: {current.get('error') or 'see workspace for details'}")
+    return 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="zenlink", description="ZenLink local file transfer launcher")
+    parser.add_argument("--version", action="version", version="zenlink 1.0.0")
+    sub = parser.add_subparsers(dest="command")
+
+    serve = sub.add_parser("serve", help="run the local API in the foreground")
+    serve.add_argument("--port", type=int, default=None)
+    serve.set_defaults(func=cmd_serve)
+
+    open_cmd = sub.add_parser("open", help="start the local node and open the app")
+    open_cmd.add_argument("--no-browser", action="store_true", help="start the node without opening a browser")
+    open_cmd.set_defaults(func=cmd_open)
+
+    stop = sub.add_parser("stop", help="stop the local node started by the launcher")
+    stop.set_defaults(func=cmd_stop)
+
+    status = sub.add_parser("status", help="show whether the local node is running")
+    status.set_defaults(func=cmd_status)
+
+    send = sub.add_parser("send", help="send a file through the C++ engine")
+    send.add_argument("file")
+    send.add_argument("--to", metavar="HOST:PORT", help="external ZenLink receiver (default: managed loopback receiver)")
+    send.add_argument("--chunk-size", type=int, default=None)
+    send.add_argument("--mtu", type=int, default=None)
+    send.set_defaults(func=cmd_send)
+
+    receive = sub.add_parser("receive", help="wait for an incoming ZenLink transfer")
+    receive.add_argument("--port", type=int, default=19000)
+    receive.set_defaults(func=cmd_receive)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not getattr(args, "func", None):
+        parser.print_help()
+        return 0
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

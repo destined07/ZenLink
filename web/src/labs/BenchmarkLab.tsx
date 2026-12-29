@@ -225,7 +225,7 @@ export function BenchmarkLab() {
                     <Tooltip formatter={(value) => rate(number(value))} contentStyle={{ border: "1px solid #d9d8dc", borderRadius: 10 }} />
                     <Legend />
                     <Bar dataKey="sender" name="Sender" fill="#141314" isAnimationActive={false} />
-                    <Bar dataKey="receiver" name="Receiver" fill="#2563eb" isAnimationActive={false} />
+                    <Bar dataKey="receiver" name="Receiver" fill="#0e7490" isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

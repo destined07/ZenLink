@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { routeTitle, useRoute } from "./lib/router";
 import { LandingPage } from "./pages/LandingPage";
+import { SetupPage } from "./pages/SetupPage";
 import { EngineeringHome } from "./pages/EngineeringHome";
 import { AppShell } from "./components/layout";
 import { BenchmarkLab } from "./labs/BenchmarkLab";
@@ -12,9 +13,11 @@ export default function App() {
 
   useEffect(() => {
     document.title = routeTitle(route);
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [route]);
 
   if (route === "/") return <LandingPage />;
+  if (route === "/setup") return <SetupPage />;
   if (route === "/engineering") return <EngineeringHome route={route} />;
   if (route === "/engineering/benchmarks") {
     return <AppShell route={route} title="Benchmark Lab" hideTitle><BenchmarkLab /></AppShell>;

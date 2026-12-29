@@ -50,7 +50,7 @@ export function OverviewLab() {
           <div className="space-y-3">
             {LABS.map((lab, index) => (
               <div key={lab.title} className="flex gap-4 rounded-xl border border-line p-4">
-                <div className="font-display text-2xl font-semibold text-muted">0{index + 1}</div>
+                <div className="text-2xl font-semibold text-muted">0{index + 1}</div>
                 <div>
                   <h3 className="font-semibold">{lab.title}</h3>
                   <p className="mt-1 text-sm text-muted">{lab.description}</p>

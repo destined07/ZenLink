@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 export const ROUTES = [
   "/",
+  "/setup",
   "/engineering",
   "/engineering/benchmarks",
   "/engineering/traces",
@@ -35,7 +36,8 @@ export function useRoute(): Route {
 export function routeTitle(route: Route): string {
   const titles: Record<Route, string> = {
     "/": "ZenLink — Reliable file transfer",
-    "/engineering": "Engineering workspace · ZenLink",
+    "/setup": "Setup · ZenLink",
+    "/engineering": "Engineering lab · ZenLink",
     "/engineering/benchmarks": "Benchmarks · ZenLink",
     "/engineering/traces": "Traces · ZenLink",
     "/engineering/protocol": "Protocol explorer · ZenLink",

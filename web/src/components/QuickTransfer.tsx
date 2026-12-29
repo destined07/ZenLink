@@ -108,7 +108,7 @@ export function QuickTransfer() {
   return (
     <section className="rounded-panel border border-line bg-white p-5 sm:p-6" aria-labelledby="quick-transfer-heading">
       <div className="eyebrow text-accent">Try a real transfer</div>
-      <h2 id="quick-transfer-heading" className="mt-2 font-display text-2xl font-semibold tracking-tight">
+      <h2 id="quick-transfer-heading" className="mt-2 text-2xl font-semibold tracking-tight">
         Send a file from this page
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-secondary">

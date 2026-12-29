@@ -190,7 +190,7 @@ export function TransferLab() {
                 </div>
               )}
               <label className="flex min-h-10 items-center gap-3 rounded-lg border border-line p-3">
-                <input className="h-4 w-4 accent-[#2563eb]" type="checkbox" checked={options.trace}
+                <input className="h-4 w-4 accent-[#0e7490]" type="checkbox" checked={options.trace}
                   onChange={(event) => update("trace", event.target.checked)} />
                 <span className="text-sm">Write packet trace JSONL</span>
               </label>
@@ -277,7 +277,7 @@ export function TransferLab() {
                     <YAxis yAxisId="right" orientation="right" tick={{ fill: "#4b4a4d", fontSize: 11 }} />
                     <Tooltip contentStyle={{ border: "1px solid #d9d8dc", borderRadius: 10 }} />
                     <Line yAxisId="left" type="monotone" dataKey="percent" name="delivered %" stroke="#141314" dot={false} strokeWidth={2} isAnimationActive={false} />
-                    <Line yAxisId="right" type="monotone" dataKey="throughput" name="Mbit/s" stroke="#2563eb" dot={false} strokeWidth={2} isAnimationActive={false} />
+                    <Line yAxisId="right" type="monotone" dataKey="throughput" name="Mbit/s" stroke="#0e7490" dot={false} strokeWidth={2} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

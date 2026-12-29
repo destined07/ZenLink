@@ -82,7 +82,7 @@ export function TraceLab() {
                     type="button"
                     aria-current={selected === trace.name ? "true" : undefined}
                     onClick={() => setSelected(trace.name)}
-                    className={`w-full rounded-lg border p-3 text-left transition-colors ${selected === trace.name ? "border-accent bg-[#eff4ff]" : "border-line hover:bg-[#f6f6f8]"}`}
+                    className={`w-full rounded-lg border p-3 text-left transition-colors ${selected === trace.name ? "border-accent bg-[#e6f8fc]" : "border-line hover:bg-[#f6f6f8]"}`}
                   >
                     <div className="break-all font-mono text-xs">{trace.name}</div>
                     <div className="mt-1 text-xs text-muted">{bytes(trace.size_bytes)} · {timestamp(trace.modified_at)}</div>
