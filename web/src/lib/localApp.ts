@@ -88,13 +88,20 @@ export function useLocalApp(active: boolean): { status: LocalStatus; recheck: ()
   return { status, recheck };
 }
 
-/** Navigate to the running local app (top-level navigation avoids CORS + mixed content). */
+/** Deep link to the engineering lab on the local node. */
+export const LOCAL_LAB_URL = `${LOCAL_APP_ORIGIN}/#/engineering`;
+
+/**
+ * Open the engineering lab on the running local node. On the same origin this
+ * is an in-app route change; from a hosted page it is a single top-level
+ * navigation straight into /#/engineering (one click, no stop at the landing page).
+ */
 export function openLocalApp(): void {
   if (isServedLocally()) {
     navigate("/engineering");
     return;
   }
-  window.location.href = `${LOCAL_APP_ORIGIN}/`;
+  window.location.href = LOCAL_LAB_URL;
 }
 
 /**

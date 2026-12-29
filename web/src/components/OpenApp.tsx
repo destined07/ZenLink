@@ -143,15 +143,17 @@ function InstallPanel({ onClose }: { onClose: () => void }) {
                   ? "Local node found at 127.0.0.1:8000"
                   : "Waiting for 127.0.0.1:8000 to answer…"}
             </div>
-            {up ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {!up && (
+                <button type="button" className="button-secondary min-h-10 px-4 py-2 text-[13.5px]" onClick={recheck}>
+                  Check again
+                </button>
+              )}
+              {/* Always available: the lab opens in one click even if the health probe was blocked. */}
               <button type="button" className="button-primary min-h-10 px-4 py-2 text-[13.5px]" onClick={openLocalApp}>
                 Open ZenLink <ArrowRightIcon className="h-4 w-4" />
               </button>
-            ) : (
-              <button type="button" className="button-secondary min-h-10 px-4 py-2 text-[13.5px]" onClick={recheck}>
-                Check again
-              </button>
-            )}
+            </div>
           </div>
 
           <p className="mt-4 text-[12.5px] text-muted">

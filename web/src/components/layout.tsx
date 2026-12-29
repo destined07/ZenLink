@@ -10,16 +10,19 @@ export const ZENLINK_REPO_URL = "https://github.com/destined07/ZenLink";
 export function Brand({ compact = false, light = false }: { compact?: boolean; light?: boolean }) {
   return (
     <a href="#/" aria-label="ZenLink home" className="group inline-flex items-center gap-2.5 rounded-lg text-left">
-      <span className="relative inline-flex h-7 w-7 items-center justify-center" aria-hidden="true">
-        <span
-          className={`absolute inset-0 rounded-[9px] transition-transform duration-500 ease-hop group-hover:-rotate-6 group-hover:scale-105 ${
-            light ? "bg-white text-ink" : "bg-ink text-white"
-          }`}
+      <span
+        className={`relative inline-flex h-8 w-8 items-center justify-center ${
+          light ? "rounded-lg bg-white p-0.5" : ""
+        }`}
+        aria-hidden="true"
+      >
+        <img
+          src="/zenlink-logo.png"
+          alt=""
+          width={32}
+          height={32}
+          className="h-full w-full object-contain transition-transform duration-500 ease-hop group-hover:-rotate-6 group-hover:scale-105"
         />
-        <span className="relative flex h-[11px] w-[11px] items-center justify-center">
-          <span className="absolute inset-0 rounded-full border-[1.5px] border-current opacity-60" />
-          <span className="h-[3.5px] w-[3.5px] rounded-full bg-current" />
-        </span>
       </span>
       <span className={compact ? "hidden sm:block" : ""}>
         <span
