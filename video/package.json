@@ -1,0 +1,21 @@
+{
+  "name": "zenlink-promo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts ZenLinkPromo out/zenlink-promo.mp4 --codec=h264 --crf=14 --audio-bitrate=256k --concurrency=6 --log=error",
+    "stills": "./render_stills.sh",
+    "music": "python3 music/make_music.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "typescript": "5.7.3"
+  }
+}
